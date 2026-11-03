@@ -14,8 +14,33 @@
 }
 
 html {
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 5rem; /* accounts for sticky navbar height */
   overflow-x: hidden;
+}
+
+/* ---- Focus states for keyboard navigation ---- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+
+/* Copy email button feedback */
+#copy-email-btn.copied {
+  color: #10b981;
+}
+
+/* Smooth transition for project card engineering decisions */
+.project-card ul li {
+  border-left: 2px solid rgba(16, 185, 129, 0.2);
+  padding-left: 0.75rem;
+}
+
+/* Tech group spacing within stagger containers */
+.tech-group + .tech-group {
+  margin-top: 0.5rem;
 }
 
 .font-display {

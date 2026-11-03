@@ -1,32 +1,125 @@
 import './style.css';
 
 /* =========================================================
-   Data
+   Site-wide configuration — single source of truth
+   ========================================================= */
+
+/** Centralized social / contact links. Update here ONLY. */
+const SITE_CONFIG = {
+  name: 'Ahmed Abdulrahman',
+  title: 'Backend Developer',
+  email: 'ahmedqabdulrahman123@gmail.com',
+  github: 'https://github.com/ahmed12334567',
+  linkedin: 'https://www.linkedin.com/in/ahmed-abdulrahman-aa04493a1/',
+  location: 'Egypt',
+  availability: 'Open to remote & relocation',
+  /** TODO: Drop your CV file at /public/Ahmed-Abdulrahman-CV.pdf */
+  cvPath: '/Ahmed-Abdulrahman-CV.pdf',
+  /** TODO: Replace with your actual deployed URL for OG tags */
+  siteUrl: 'https://ahmed-abdulrahman-portfolio-6ozg.vercel.app',
+} as const;
+
+/* =========================================================
+   Data types
    ========================================================= */
 type TechItem = { name: string; icon: string };
+type TechGroup = { label: string; items: TechItem[] };
 type LearningItem = { name: string; icon: string; progress: number };
-type Project = {
+
+interface ProjectDecision {
+  decision: string;
+  why: string;
+  tradeoff: string;
+}
+
+interface Project {
   title: string;
+  oneLiner: string;
+  audience: string;
   description: string;
   tags: string[];
+  decisions: ProjectDecision[];
   repoUrl: string;
+  liveUrl?: string;
+  docsUrl?: string;
   glyph: string;
-};
+}
+
 type WhyItem = { title: string; description: string; svg: string };
 
-const techStack: TechItem[] = [
-  { name: 'Node.js', icon: 'https://cdn.simpleicons.org/nodedotjs/339933' },
-  { name: 'Express', icon: 'https://cdn.simpleicons.org/express/000000' },
-  { name: 'TypeScript', icon: 'https://cdn.simpleicons.org/typescript/3178C6' },
-  { name: 'PostgreSQL', icon: 'https://cdn.simpleicons.org/postgresql/4169E1' },
-  { name: 'MySQL', icon: 'https://cdn.simpleicons.org/mysql/4479A1' },
-  { name: 'HTML5', icon: 'https://cdn.simpleicons.org/html5/E34F26' },
-  { name: 'CSS3', icon: 'https://cdn.simpleicons.org/css/1572B6' },
-  { name: 'JavaScript', icon: 'https://cdn.simpleicons.org/javascript/F7DF1E' },
-  { name: 'Git', icon: 'https://cdn.simpleicons.org/git/F05032' },
-  { name: 'GitHub', icon: 'https://cdn.simpleicons.org/github/181717' },
-  { name: 'Postman', icon: 'https://cdn.simpleicons.org/postman/FF6C37' },
-  { name: 'REST API', icon: 'https://cdn.simpleicons.org/openapiinitiative/6BA539' },
+interface StatItem {
+  /** The numeric value to display */
+  value: number;
+  /** Optional suffix like "+" or "%" */
+  suffix?: string;
+  /** Label shown below the number */
+  label: string;
+}
+
+/* =========================================================
+   Stats — proof-based, editable
+   TODO: Replace placeholder values with your real numbers
+   ========================================================= */
+const stats: StatItem[] = [
+  // TODO: Count the total REST endpoints across your projects
+  { value: 25, suffix: '+', label: 'REST endpoints built' },
+  // TODO: Count the total DB tables you designed
+  { value: 15, suffix: '+', label: 'DB tables designed' },
+  // TODO: Count real-time events (Socket.IO events) you handle
+  { value: 10, suffix: '+', label: 'Real-time events handled' },
+];
+
+/* =========================================================
+   Tech Stack — split into "Daily drivers" and "Familiar with"
+   ========================================================= */
+
+const dailyDrivers: TechGroup[] = [
+  {
+    label: 'Languages',
+    items: [
+      { name: 'TypeScript', icon: 'https://cdn.simpleicons.org/typescript/3178C6' },
+      { name: 'JavaScript', icon: 'https://cdn.simpleicons.org/javascript/F7DF1E' },
+    ],
+  },
+  {
+    label: 'Backend',
+    items: [
+      { name: 'Node.js', icon: 'https://cdn.simpleicons.org/nodedotjs/339933' },
+      { name: 'Express', icon: 'https://cdn.simpleicons.org/express/000000' },
+    ],
+  },
+  {
+    label: 'Databases',
+    items: [
+      { name: 'PostgreSQL', icon: 'https://cdn.simpleicons.org/postgresql/4169E1' },
+      { name: 'MySQL', icon: 'https://cdn.simpleicons.org/mysql/4479A1' },
+    ],
+  },
+  {
+    label: 'Real-time',
+    items: [
+      { name: 'Socket.IO', icon: 'https://cdn.simpleicons.org/socketdotio/010101' },
+    ],
+  },
+  {
+    label: 'Tools / DevOps',
+    items: [
+      { name: 'Git', icon: 'https://cdn.simpleicons.org/git/F05032' },
+      { name: 'GitHub', icon: 'https://cdn.simpleicons.org/github/181717' },
+      { name: 'Postman', icon: 'https://cdn.simpleicons.org/postman/FF6C37' },
+      { name: 'REST API', icon: 'https://cdn.simpleicons.org/openapiinitiative/6BA539' },
+    ],
+  },
+];
+
+const familiarWith: TechGroup[] = [
+  {
+    label: 'Languages',
+    items: [
+      { name: 'HTML5', icon: 'https://cdn.simpleicons.org/html5/E34F26' },
+      { name: 'CSS3', icon: 'https://cdn.simpleicons.org/css/1572B6' },
+    ],
+  },
 ];
 
 const learningStack: LearningItem[] = [
@@ -39,56 +132,118 @@ const learningStack: LearningItem[] = [
   { name: 'OAuth2', icon: 'https://cdn.simpleicons.org/auth0/EB5424', progress: 60 },
 ];
 
+/* =========================================================
+   Projects — mini case studies, strongest first
+   Only show top 3-4 strongest backend projects.
+   To add a project, add one object to this array.
+   ========================================================= */
 const projects: Project[] = [
   {
-    title: 'Library Management',
+    title: 'RealtimeChat',
+    oneLiner: 'WebSocket-based messaging backend with presence, typing indicators, and rooms',
+    audience: 'Teams needing real-time communication features in their apps',
     description:
-      'Production-grade authentication service with JWT access/refresh tokens, role-based access control, and email verification. Built with Express and PostgreSQL.',
+      'Real-time messaging server built on Socket.IO with room-based conversations, typing indicators, and online presence tracking.',
+    tags: ['Socket.IO', 'Node.js', 'TypeScript', 'Express'],
+    decisions: [
+      {
+        decision: 'Socket.IO rooms for channel isolation',
+        why: 'Each conversation gets its own room so events only broadcast to participants',
+        tradeoff: 'Adds per-room bookkeeping vs. simpler global broadcast',
+      },
+      {
+        decision: 'JWT-based socket authentication middleware',
+        why: 'Validates tokens on connection handshake, not per-message, to reduce overhead',
+        tradeoff: 'Tokens can expire mid-session — added periodic re-auth ping',
+      },
+      {
+        decision: 'In-memory presence store (Map)',
+        why: 'Fast lookups for small-scale deployments; avoids external dependency',
+        tradeoff: 'Would need Redis pub/sub for horizontal scaling across instances',
+      },
+    ],
+    repoUrl: 'https://github.com/ahmed12334567/Real-time-chat',
+    glyph: 'chat',
+  },
+  {
+    title: 'Library Management API',
+    oneLiner: 'RESTful API for library operations with JWT auth and role-based access',
+    audience: 'Libraries and educational institutions managing book inventories and loans',
+    description:
+      'Full-featured library management system with JWT access/refresh token auth, role-based access control, book CRUD, borrowing workflows, and email verification.',
     tags: ['Node.js', 'Express', 'PostgreSQL', 'JWT'],
+    decisions: [
+      {
+        decision: 'JWT access + refresh token rotation',
+        why: 'Short-lived access tokens (15 min) limit damage from token theft; refresh tokens allow seamless re-auth',
+        tradeoff: 'More complex client flow vs. single long-lived token',
+      },
+      {
+        decision: 'Role-based middleware (admin / librarian / member)',
+        why: 'Granular permissions — members browse, librarians manage books, admins manage users',
+        tradeoff: 'Extra middleware layer on every protected route adds small overhead',
+      },
+      {
+        decision: 'Database-level constraints for borrowing limits',
+        why: 'CHECK constraints ensure a member can\'t exceed max borrows even under race conditions',
+        tradeoff: 'Harder to change limits dynamically vs. app-level checks alone',
+      },
+    ],
     repoUrl: 'https://github.com/ahmed12334567/Library-Management',
     glyph: 'lock',
   },
   {
     title: 'CommerceCore',
+    oneLiner: 'E-commerce REST API with product catalog, cart, orders, and checkout flow',
+    audience: 'B2B stores needing a backend for product management and order processing',
     description:
-      'REST API for an e-commerce platform: product catalog, cart, orders, and Stripe checkout. Schema designed for inventory and audit trails in PostgreSQL.',
-    tags: ['TypeScript', 'MySQL', 'REST'],
+      'REST API powering an e-commerce platform: product catalog with categories, shopping cart, order lifecycle, and checkout integration. Schema designed for inventory tracking and audit trails.',
+    tags: ['TypeScript', 'Express', 'MySQL', 'REST'],
+    decisions: [
+      {
+        decision: 'Database transactions for order placement',
+        why: 'Wrapping cart → order → inventory update in a transaction prevents partial writes',
+        tradeoff: 'Longer lock times on inventory rows under high concurrency',
+      },
+      {
+        decision: 'Input validation layer (express-validator)',
+        why: 'Validates and sanitizes every request body before it reaches business logic',
+        tradeoff: 'Adds boilerplate per route vs. trusting client input',
+      },
+      {
+        decision: 'Composite indexes on (category_id, created_at)',
+        why: 'Most product queries filter by category and sort by date — index covers both',
+        tradeoff: 'Slower writes due to index maintenance on inserts/updates',
+      },
+    ],
     repoUrl: 'https://github.com/ahmed12334567/B2B-Store',
     glyph: 'cart',
   },
-  {
-    title: 'RealtimeChat',
-    description:
-      'Real-time messaging backend with Socket.IO — typing indicators, presence, and rooms. Redis pub/sub for horizontal scaling across instances.',
-    tags: ['Socket.IO', 'Node.js', 'WebSocket', 'TypeScript'],
-    repoUrl: 'https://github.com/ahmed12334567/Real-time-chat',
-    glyph: 'chat',
-  }
 ];
 
 const whyItems: WhyItem[] = [
   {
-    title: 'Scalable API Architecture',
+    title: 'API Design & Structure',
     description:
-      'I design REST APIs that stay clean and fast as traffic and features grow — versioned, documented, and built for change.',
+      'I build REST APIs with clear resource naming, consistent error responses, and input validation — designed to be straightforward for frontend teams to integrate.',
     svg: 'layers',
   },
   {
-    title: 'Secure Authentication',
+    title: 'Auth & Security',
     description:
-      'JWT, OAuth, and role-based access control implemented the right way — with refresh flows, verification, and least-privilege defaults.',
+      'Strong foundation in JWT-based auth flows, refresh token rotation, role-based access control, and password hashing. I follow OWASP guidelines and apply least-privilege defaults.',
     svg: 'shield',
   },
   {
-    title: 'Clean Database Design',
+    title: 'Database Thinking',
     description:
-      'Normalized schemas, sensible indexes, and constraints that keep data consistent and queries fast as the product scales.',
+      'I design normalized schemas, write targeted indexes, and use constraints and transactions to keep data consistent as features grow.',
     svg: 'database',
   },
   {
-    title: 'Fast Learner & Adaptable',
+    title: 'Quick to Learn, Honest About Gaps',
     description:
-      'I pick up new stacks quickly and care about doing it right — from cloud deployment to a new framework, I get to working code fast.',
+      'I pick up new tools fast and ship working code, but I\'m transparent about what I know well and what I\'m still learning. No bluffing.',
     svg: 'rocket',
   },
 ];
@@ -117,17 +272,43 @@ const whySvgs: Record<string, string> = {
 };
 
 /* =========================================================
+   SVG icon helpers (reusable across hero, contact, footer)
+   ========================================================= */
+const ICONS = {
+  github: '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56C20.21 21.38 23.5 17.08 23.5 12 23.5 5.73 18.27.5 12 .5z"/></svg>',
+  linkedin: '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>',
+  email: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg>',
+  download: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12l7 7 7-7"/></svg>',
+  copy: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  check: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>',
+  arrow: '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  external: '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>',
+  location: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+} as const;
+
+/* =========================================================
    Renderers
    ========================================================= */
-function renderTechStack(): void {
-  const grid = document.getElementById('stack-grid');
-  if (!grid) return;
-  grid.innerHTML = techStack
+
+function renderTechStackGrouped(groups: TechGroup[], containerId: string): void {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = groups
     .map(
-      (t) => `
-      <div class="tech-card tilt-card shine-card">
-        <img src="${t.icon}" alt="${t.name} logo" loading="lazy" />
-        <span class="text-sm font-medium text-slate-700 dark:text-slate-200">${t.name}</span>
+      (g) => `
+      <div class="tech-group mb-6 last:mb-0">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">${g.label}</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          ${g.items
+            .map(
+              (t) => `
+            <div class="tech-card tilt-card shine-card">
+              <img src="${t.icon}" alt="${t.name} logo" loading="lazy" width="48" height="48" />
+              <span class="text-sm font-medium text-slate-700 dark:text-slate-200">${t.name}</span>
+            </div>`
+            )
+            .join('')}
+        </div>
       </div>`
     )
     .join('');
@@ -142,7 +323,7 @@ function renderLearning(): void {
       <div class="learning-card tilt-card shine-card">
         <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <div class="flex items-center gap-3">
-            <img src="${l.icon}" alt="${l.name} logo" loading="lazy" class="w-8 h-8" />
+            <img src="${l.icon}" alt="${l.name} logo" loading="lazy" class="w-8 h-8" width="32" height="32" />
             <span class="font-semibold text-slate-800 dark:text-slate-100">${l.name}</span>
           </div>
           <span class="learning-badge">
@@ -151,7 +332,7 @@ function renderLearning(): void {
           </span>
         </div>
         <div>
-          <div class="progress-track"><div class="progress-fill" data-progress="${l.progress}"></div></div>
+          <div class="progress-track" role="progressbar" aria-valuenow="${l.progress}" aria-valuemin="0" aria-valuemax="100" aria-label="${l.name} progress"><div class="progress-fill" data-progress="${l.progress}"></div></div>
           <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">${l.progress}% explored</p>
         </div>
       </div>`
@@ -172,15 +353,37 @@ function renderProjects(): void {
         </div>
         <div class="p-6 flex flex-col flex-1">
           <h3 class="text-lg font-display font-bold text-slate-900 dark:text-white">${p.title}</h3>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">${p.description}</p>
+          <p class="mt-1 text-xs text-accent-500 font-medium">${p.oneLiner}</p>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 italic">For: ${p.audience}</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${p.description}</p>
+
+          <!-- Key engineering decisions -->
+          <div class="mt-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Key Engineering Decisions</p>
+            <ul class="space-y-2">
+              ${p.decisions
+                .map(
+                  (d) => `
+                <li class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  <span class="font-semibold text-slate-800 dark:text-slate-200">${d.decision}</span>
+                  <span class="text-slate-400 dark:text-slate-500"> → </span>${d.why}
+                  <br/><span class="text-slate-400 dark:text-slate-500 italic">Trade-off: ${d.tradeoff}</span>
+                </li>`
+                )
+                .join('')}
+            </ul>
+          </div>
+
           <div class="mt-4 flex flex-wrap gap-2">
             ${p.tags.map((t) => `<span class="tech-pill">${t}</span>`).join('')}
           </div>
-          <div class="mt-5 flex gap-3">
-            <a href="${p.repoUrl}" target="_blank" rel="noopener" aria-label="GitHub repo" class="project-link group flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="${p.repoUrl}" target="_blank" rel="noopener" aria-label="${p.title} GitHub repository" class="project-link group flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
               <svg class="w-4 h-4 transition-transform group-hover:rotate-12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56C20.21 21.38 23.5 17.08 23.5 12 23.5 5.73 18.27.5 12 .5z"/></svg>
               View Code
             </a>
+            ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener" aria-label="${p.title} live demo" class="project-link group flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-accent-500 text-white text-sm font-semibold hover:bg-accent-600 transition-colors">Live Demo ${ICONS.external}</a>` : ''}
+            ${p.docsUrl ? `<a href="${p.docsUrl}" target="_blank" rel="noopener" aria-label="${p.title} API docs" class="project-link group flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">API Docs ${ICONS.external}</a>` : ''}
           </div>
         </div>
       </article>`
@@ -201,6 +404,79 @@ function renderWhy(): void {
       </div>`
     )
     .join('');
+}
+
+function renderStats(): void {
+  const grid = document.getElementById('stats-grid');
+  if (!grid) return;
+  grid.innerHTML = stats
+    .map(
+      (s) => `
+      <div class="stat-card tilt-card">
+        <p class="text-4xl font-display font-bold text-accent-500">
+          <span class="stat-counter" data-target="${s.value}" data-suffix="${s.suffix ?? ''}">${s.value}${s.suffix ?? ''}</span>
+        </p>
+        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">${s.label}</p>
+      </div>`
+    )
+    .join('');
+}
+
+/** Render social icons from SITE_CONFIG — used in hero, footer */
+function socialIconsHTML(): string {
+  return `
+    <a href="${SITE_CONFIG.github}" target="_blank" rel="noopener" aria-label="GitHub profile"
+       class="social-icon">${ICONS.github}</a>
+    <a href="${SITE_CONFIG.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn profile"
+       class="social-icon">${ICONS.linkedin}</a>
+    <a href="mailto:${SITE_CONFIG.email}" aria-label="Send email"
+       class="social-icon">${ICONS.email}</a>`;
+}
+
+function renderHeroSocials(): void {
+  const container = document.getElementById('hero-socials');
+  if (container) container.innerHTML = socialIconsHTML();
+}
+
+function renderFooterSocials(): void {
+  const container = document.getElementById('footer-socials');
+  if (container) container.innerHTML = socialIconsHTML();
+}
+
+function renderContactLinks(): void {
+  const container = document.getElementById('contact-links');
+  if (!container) return;
+
+  container.innerHTML = `
+    <a href="mailto:${SITE_CONFIG.email}" class="contact-link">
+      <span class="contact-icon-wrap">${ICONS.email}</span>
+      <span class="min-w-0">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">Email</span>
+        <span class="break-all text-sm sm:text-base">${SITE_CONFIG.email}</span>
+      </span>
+    </a>
+    <a href="${SITE_CONFIG.github}" target="_blank" rel="noopener" class="contact-link">
+      <span class="contact-icon-wrap">${ICONS.github}</span>
+      <span class="min-w-0">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">GitHub</span>
+        <span class="break-all text-sm sm:text-base">${SITE_CONFIG.github.replace('https://', '')}</span>
+      </span>
+    </a>
+    <a href="${SITE_CONFIG.linkedin}" target="_blank" rel="noopener" class="contact-link">
+      <span class="contact-icon-wrap">${ICONS.linkedin}</span>
+      <span class="min-w-0">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">LinkedIn</span>
+        <span class="break-all text-sm sm:text-base">${SITE_CONFIG.linkedin.replace('https://www.', '')}</span>
+      </span>
+    </a>
+    <!-- Download CV in contact section -->
+    <a href="${SITE_CONFIG.cvPath}" download class="contact-link">
+      <span class="contact-icon-wrap">${ICONS.download}</span>
+      <span class="min-w-0">
+        <span class="block text-xs text-slate-500 dark:text-slate-400">Resume</span>
+        <span class="break-all text-sm sm:text-base">Download CV (PDF)</span>
+      </span>
+    </a>`;
 }
 
 /* =========================================================
@@ -256,7 +532,7 @@ function initNavbarScroll(): void {
 }
 
 /* =========================================================
-   Smooth scroll for in-page anchors
+   Smooth scroll for in-page anchors (offset for sticky nav)
    ========================================================= */
 function initSmoothScroll(): void {
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
@@ -266,7 +542,9 @@ function initSmoothScroll(): void {
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const navHeight = document.getElementById('navbar')?.offsetHeight ?? 64;
+      const y = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+      window.scrollTo({ top: y, behavior: 'smooth' });
     });
   });
 }
@@ -323,11 +601,17 @@ function initProgressBars(): void {
 }
 
 /* =========================================================
-   Animated stat counters
+   Animated stat counters — respects prefers-reduced-motion
+   Initial HTML shows final value (no "0" flash for crawlers).
    ========================================================= */
 function initStatCounters(): void {
   const counters = document.querySelectorAll<HTMLElement>('.stat-counter');
   if (!counters.length) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // If reduced motion, leave the server-rendered values as-is
+  if (prefersReducedMotion) return;
 
   const animate = (el: HTMLElement): void => {
     const target = Number(el.dataset.target ?? '0');
@@ -341,6 +625,9 @@ function initStatCounters(): void {
       el.textContent = Math.round(target * eased) + suffix;
       if (progress < 1) requestAnimationFrame(step);
     };
+
+    // Reset to 0 only when we're about to animate
+    el.textContent = '0' + suffix;
     requestAnimationFrame(step);
   };
 
@@ -375,6 +662,7 @@ function initHeroRoleTicker(): void {
     'REST API Design',
     'Database Architecture',
     'Secure Authentication',
+    'Real-time with Socket.IO',
   ];
   let index = 0;
 
@@ -546,7 +834,39 @@ function initActiveNav(): void {
 }
 
 /* =========================================================
-   Contact form — EmailJS integration
+   Copy email to clipboard
+   ========================================================= */
+function initCopyEmail(): void {
+  const btn = document.getElementById('copy-email-btn');
+  if (!btn) return;
+
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_CONFIG.email);
+      btn.innerHTML = `${ICONS.check} <span>Copied!</span>`;
+      btn.classList.add('copied');
+      window.setTimeout(() => {
+        btn.innerHTML = `${ICONS.copy} <span>Copy</span>`;
+        btn.classList.remove('copied');
+      }, 2000);
+    } catch {
+      // Fallback: select text
+      const input = document.createElement('input');
+      input.value = SITE_CONFIG.email;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      btn.innerHTML = `${ICONS.check} <span>Copied!</span>`;
+      window.setTimeout(() => {
+        btn.innerHTML = `${ICONS.copy} <span>Copy</span>`;
+      }, 2000);
+    }
+  });
+}
+
+/* =========================================================
+   Contact form — EmailJS integration with honeypot + rate limit
    ========================================================= */
 function initContactForm(): void {
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
@@ -556,6 +876,8 @@ function initContactForm(): void {
   if (!form || !submitBtn) return;
 
   let isSending = false;
+  let lastSubmitTime = 0;
+  const RATE_LIMIT_MS = 30_000; // 30 seconds between submissions
   const originalBtnText = submitBtn.textContent ?? 'Send Message';
 
   const showError = (field: string, msg: string): void => {
@@ -577,9 +899,24 @@ function initContactForm(): void {
     e.preventDefault();
     if (isSending) return;
 
+    // Honeypot check — if the hidden field has a value, it's a bot
+    const honeypot = form.querySelector<HTMLInputElement>('#website');
+    if (honeypot && honeypot.value) return;
+
+    // Rate limit
+    const now = Date.now();
+    if (now - lastSubmitTime < RATE_LIMIT_MS) {
+      errorMsg?.classList.remove('hidden');
+      const errEl = errorMsg;
+      if (errEl) errEl.textContent = 'Please wait a moment before sending another message.';
+      window.setTimeout(() => errorMsg?.classList.add('hidden'), 4000);
+      return;
+    }
+
     // Hide previous feedback
     success?.classList.add('hidden');
     errorMsg?.classList.add('hidden');
+    if (errorMsg) errorMsg.textContent = 'Something went wrong. Please try again later.';
 
     let valid = true;
     ['name', 'email', 'message'].forEach(clearError);
@@ -607,6 +944,7 @@ function initContactForm(): void {
     isSending = true;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
+    submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
 
     try {
       const emailjs = await import('@emailjs/browser');
@@ -627,6 +965,7 @@ function initContactForm(): void {
         { publicKey },
       );
 
+      lastSubmitTime = Date.now();
       form.reset();
       success?.classList.remove('hidden');
       window.setTimeout(() => success?.classList.add('hidden'), 5000);
@@ -637,6 +976,7 @@ function initContactForm(): void {
       isSending = false;
       submitBtn.disabled = false;
       submitBtn.textContent = originalBtnText;
+      submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
     }
   });
 }
@@ -654,10 +994,18 @@ function initYear(): void {
    Boot
    ========================================================= */
 function boot(): void {
-  renderTechStack();
+  // Renderers
+  renderTechStackGrouped(dailyDrivers, 'daily-drivers-grid');
+  renderTechStackGrouped(familiarWith, 'familiar-grid');
   renderLearning();
   renderProjects();
   renderWhy();
+  renderStats();
+  renderHeroSocials();
+  renderFooterSocials();
+  renderContactLinks();
+
+  // Interactive
   initTheme();
   initMobileMenu();
   initNavbarScroll();
@@ -673,6 +1021,7 @@ function boot(): void {
   initCardTilt();
   initActiveNav();
   initContactForm();
+  initCopyEmail();
   initYear();
 }
 

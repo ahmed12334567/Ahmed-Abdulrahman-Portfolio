@@ -3,28 +3,56 @@
 
 <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- SEO Meta Tags -->
-    <title>Ahmed Abdulrahman — Backend Developer</title>
+    <title>Ahmed Abdulrahman — Backend Developer (Node.js · TypeScript · PostgreSQL)</title>
     <meta name="description"
-        content="Backend developer specializing in Node.js, Express, and TypeScript. Building scalable APIs, secure authentication systems, and clean database architectures." />
+        content="Ahmed Abdulrahman — backend developer based in Egypt, building REST APIs, real-time systems, and database architectures with Node.js, TypeScript, Express, PostgreSQL, and Socket.IO. Open to remote and relocation roles." />
     <meta name="author" content="Ahmed Abdulrahman" />
     <meta name="keywords"
-        content="backend developer, node.js, typescript, express, postgresql, mysql, API, REST, developer portfolio" />
+        content="backend developer, node.js, typescript, express, postgresql, socket.io, API, REST, developer portfolio, egypt" />
+    <meta name="theme-color" content="#10b981" />
+    <link rel="canonical" href="https://ahmed-abdulrahman-portfolio-6ozg.vercel.app/" />
+
+    <!-- Favicons -->
+    <!-- TODO: Replace with proper favicon files. For now using SVG inline favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Ahmed Abdulrahman — Backend Developer | Node.js & TypeScript Specialist" />
+    <meta property="og:url" content="https://ahmed-abdulrahman-portfolio-6ozg.vercel.app/" />
+    <meta property="og:title" content="Ahmed Abdulrahman — Backend Developer (Node.js · TypeScript · PostgreSQL)" />
     <meta property="og:description"
-        content="Backend developer specializing in Node.js, Express, and TypeScript. Building scalable APIs, secure authentication systems, and clean database architectures." />
-    <meta property="og:image" content="/image.png" />
+        content="Backend developer based in Egypt. Building REST APIs, real-time systems, and clean database architectures. Open to remote and relocation roles." />
+    <!-- TODO: Replace with an actual OG image (1200×630). Create a dedicated card with name + title + stack, upload to /public/og-card.png -->
+    <meta property="og:image" content="https://ahmed-abdulrahman-portfolio-6ozg.vercel.app/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ahmed Abdulrahman — Backend Developer portfolio card" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ahmed Abdulrahman — Backend Developer" />
-    <meta name="twitter:description" content="Backend developer specializing in Node.js, Express, and TypeScript." />
+    <meta name="twitter:title" content="Ahmed Abdulrahman — Backend Developer (Node.js · TypeScript · PostgreSQL)" />
+    <meta name="twitter:description" content="Backend developer based in Egypt. Building REST APIs, real-time systems, and clean database architectures." />
+    <meta name="twitter:image" content="https://ahmed-abdulrahman-portfolio-6ozg.vercel.app/og-card.png" />
+
+    <!-- JSON-LD Person schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ahmed Abdulrahman",
+      "jobTitle": "Backend Developer",
+      "url": "https://ahmed-abdulrahman-portfolio-6ozg.vercel.app",
+      "sameAs": [
+        "https://github.com/ahmed12334567",
+        "https://www.linkedin.com/in/ahmed-abdulrahman-aa04493a1/"
+      ],
+      "email": "ahmedqabdulrahman123@gmail.com",
+      "knowsAbout": ["Node.js", "TypeScript", "Express", "PostgreSQL", "Socket.IO", "REST API Design"]
+    }
+    </script>
 
     <!-- Custom Google Font: Space Grotesk + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -85,8 +113,8 @@
     <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
     <!-- =================== Navigation =================== -->
-    <header id="navbar" class="navbar-enter fixed top-0 inset-x-0 z-50 transition-all duration-300">
-        <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <header id="navbar" class="navbar-enter fixed top-0 inset-x-0 z-50 transition-all duration-300" role="banner">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3" aria-label="Main navigation">
             <a href="#hero" class="font-display font-bold text-sm sm:text-lg tracking-tight text-slate-900 dark:text-white shrink min-w-0">
                 Ahmed<span class="text-accent-500">.</span>Abdulrahman
             </a>
@@ -108,7 +136,7 @@
                 </a>
                 <!-- Dark / Light toggle -->
                 <button id="theme-toggle" aria-label="Toggle dark mode"
-                    class="w-10 h-10 grid place-items-center rounded-full border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">
+                    class="w-10 h-10 grid place-items-center rounded-full border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
                     <svg class="sun-icon w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor"
                         stroke-width="2" viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="4" />
@@ -123,8 +151,8 @@
                 </button>
 
                 <!-- Mobile menu button -->
-                <button id="menu-toggle" aria-label="Open menu"
-                    class="md:hidden w-10 h-10 grid place-items-center rounded-full border border-slate-200 dark:border-slate-800">
+                <button id="menu-toggle" aria-label="Open menu" aria-expanded="false"
+                    class="md:hidden w-10 h-10 grid place-items-center rounded-full border border-slate-200 dark:border-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
                     </svg>
@@ -153,6 +181,12 @@
 
     <main>
         <!-- =================== Hero Section =================== -->
+        <!--
+          Hero headline options considered:
+          Option A: "I build backends that teams depend on." (chosen — specific, humble, action-oriented)
+          Option B: "Node.js & TypeScript backend developer, shipping from Egypt to the world."
+          Option C: "REST APIs, real-time systems, and clean databases — that's what I build."
+        -->
         <section id="hero" class="relative min-h-[100dvh] flex items-center pt-16 pb-20 sm:pb-12 md:pb-0 overflow-hidden">
             <div class="absolute inset-0 -z-10 hero-glow"></div>
             <div class="absolute inset-0 -z-10 hero-grid opacity-40 dark:opacity-25"></div>
@@ -160,22 +194,28 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8 md:gap-12 items-center w-full">
                 <!-- Text -->
                 <div class="hero-content">
-                    <div class="hero-text-reveal delay-1 mb-6">
+                    <div class="hero-text-reveal delay-1 mb-4">
                         <span
                             class="status-badge inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-accent-500/10 text-accent-600 dark:text-accent-400 backdrop-blur-sm border border-accent-500/20">
-                            <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse-dot"></span>
+                            <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse-dot" aria-hidden="true"></span>
                             Available for hire
                         </span>
                     </div>
+                    <div class="hero-text-reveal delay-1 mb-6">
+                        <span class="inline-flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                            Egypt · Open to remote &amp; relocation
+                        </span>
+                    </div>
                     <h1 class="hero-text-reveal delay-2 hero-title font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] text-slate-900 dark:text-white">
-                        Building reliable<br class="hidden sm:block" /> backends for <span class="hero-name">modern products</span>.
+                        I build backends that<br class="hidden sm:block" /> teams <span class="hero-name">depend on</span>.
                     </h1>
                     <p class="hero-text-reveal delay-3 mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-lg leading-relaxed">
-                        I'm <strong class="font-semibold text-slate-800 dark:text-slate-200">Ahmed Abdulrahman</strong> — a backend developer specializing in
+                        I'm <strong class="font-semibold text-slate-800 dark:text-slate-200">Ahmed Abdulrahman</strong> — a backend developer working with
                         <span id="hero-role" class="text-gradient text-gradient-animate font-semibold">Node.js &amp; TypeScript</span>.
                     </p>
                     <p class="hero-text-reveal delay-4 mt-3 text-sm sm:text-base text-slate-500 dark:text-slate-500 max-w-lg leading-relaxed">
-                        Scalable APIs, secure authentication, and clean database architecture — engineered for production from day one.
+                        REST APIs, real-time features with Socket.IO, PostgreSQL schemas, and JWT auth flows — built and deployed across multiple projects.
                     </p>
 
                     <div class="hero-text-reveal delay-5 mt-8 flex flex-wrap gap-3 hero-cta-group">
@@ -184,34 +224,21 @@
                             View Projects
                             <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
                         </a>
+                        <!-- TODO: Drop your CV at /public/Ahmed-Abdulrahman-CV.pdf -->
+                        <a href="/Ahmed-Abdulrahman-CV.pdf" download
+                            class="cta-secondary px-6 py-3 rounded-full border border-slate-300 dark:border-slate-700 font-semibold text-sm hover:text-accent-600 dark:hover:text-accent-400 inline-flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12l7 7 7-7"/></svg>
+                            Download CV
+                        </a>
                         <a href="#contact"
                             class="cta-secondary px-6 py-3 rounded-full border border-slate-300 dark:border-slate-700 font-semibold text-sm hover:text-accent-600 dark:hover:text-accent-400">
                             Get in Touch
                         </a>
                     </div>
 
-                    <!-- Social icons -->
-                    <div class="hero-text-reveal delay-6 mt-8 flex items-center gap-4 hero-socials">
-                        <a href="https://github.com/ahmed12334567" target="_blank" rel="noopener" aria-label="GitHub"
-                            class="social-icon">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                <path
-                                    d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56C20.21 21.38 23.5 17.08 23.5 12 23.5 5.73 18.27.5 12 .5z" />
-                            </svg>
-                        </a>
-                        <a href="https://www.linkedin.com/in/ahmed-abdulrahman-aa04493a1/" target="_blank" rel="noopener" aria-label="LinkedIn"
-                            class="social-icon">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                <path
-                                    d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" />
-                            </svg>
-                        </a>
-                        <a href="mailto:ahmedqabdulrahman123@gmail.com" aria-label="Email" class="social-icon">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M3 8l9 6 9-6M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z" />
-                            </svg>
-                        </a>
+                    <!-- Social icons — rendered from SITE_CONFIG via JS -->
+                    <div class="hero-text-reveal delay-6 mt-8 flex items-center gap-4 hero-socials" id="hero-socials">
+                        <!-- Populated by renderHeroSocials() -->
                     </div>
                 </div>
 
@@ -221,15 +248,16 @@
                         <div class="hero-orbit hero-orbit-1"></div>
                         <div class="hero-orbit hero-orbit-2"></div>
                         <div class="profile-glow-ring" aria-hidden="true"></div>
-                        <div class="absolute -inset-4 rounded-full bg-accent-500/20 blur-2xl ring-glow"></div>
+                        <div class="absolute -inset-4 rounded-full bg-accent-500/20 blur-2xl ring-glow" aria-hidden="true"></div>
                         <img src="/image.png"
-                            alt="Portrait of Ahmed Abdulrahman, backend developer"
-                            class="relative w-56 h-56 sm:w-72 sm:h-72 rounded-full object-cover ring-4 ring-accent-500/40 ring-glow hero-profile-img" />
+                            alt="Portrait of Ahmed Abdulrahman, backend developer based in Egypt"
+                            class="relative w-56 h-56 sm:w-72 sm:h-72 rounded-full object-cover ring-4 ring-accent-500/40 ring-glow hero-profile-img"
+                            width="288" height="288" />
                     </div>
                 </div>
             </div>
 
-            <a href="#about" aria-label="Scroll to about"
+            <a href="#about" aria-label="Scroll to about section"
                 class="hero-scroll-reveal absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-400 hover:text-accent-500 transition-colors">
                 <span class="hero-scroll-mouse">
                     <span class="hero-scroll-wheel"></span>
@@ -245,31 +273,20 @@
                     <h2 class="section-heading font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Building the systems
                         behind great products.</h2>
                     <p class="mt-6 text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-                        I'm a backend developer with a focus on Node.js, Express, and TypeScript. I care about the parts
-                        users don't see — the APIs that stay fast under load, the database schemas that stay clean as
-                        features grow, and the authentication that stays secure as threats evolve.
+                        I'm a backend developer with a strong foundation in Node.js, Express, and TypeScript. I focus on the parts
+                        users don't see — the APIs that handle concurrent requests cleanly, the database schemas that stay
+                        organized as features grow, and the authentication that follows security best practices.
                     </p>
                     <p class="mt-4 text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-                        What drives me is the craft of turning ambiguous requirements into reliable, maintainable
-                        systems. I'm steadily expanding into full-stack work, but my foundation is and remains the
+                        What drives me is turning ambiguous requirements into reliable, maintainable
+                        systems. I'm expanding into full-stack work, but my core is the
                         backend: where data, logic, and security live.
                     </p>
                 </div>
 
-                <!-- Stats row -->
-                <div class="reveal stagger-children mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6">
-                    <div class="stat-card tilt-card">
-                        <p class="text-4xl font-display font-bold text-accent-500"><span class="stat-counter" data-target="5" data-suffix="+">0</span></p>
-                        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Projects shipped</p>
-                    </div>
-                    <div class="stat-card tilt-card">
-                        <p class="text-4xl font-display font-bold text-accent-500"><span class="stat-counter" data-target="5">0</span></p>
-                        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">GitHub repositories</p>
-                    </div>
-                    <div class="stat-card tilt-card">
-                        <p class="text-4xl font-display font-bold text-accent-500"><span class="stat-counter" data-target="100" data-suffix="%">0</span></p>
-                        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Backend focused</p>
-                    </div>
+                <!-- Stats row — rendered from JS, shows final value in HTML to avoid "0" flash -->
+                <div class="reveal stagger-children mt-14 grid grid-cols-1 sm:grid-cols-3 gap-6" id="stats-grid">
+                    <!-- Populated by renderStats() -->
                 </div>
             </div>
         </section>
@@ -279,13 +296,27 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="reveal text-center max-w-2xl mx-auto mb-14">
                     <p class="section-label section-label-center">02 — Tech Stack</p>
-                    <h2 class="section-heading text-center font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">What I work with every
-                        day.</h2>
-                    <p class="mt-4 text-slate-600 dark:text-slate-400">The tools I've mastered and reach for to ship
-                        production backend systems.</p>
+                    <h2 class="section-heading text-center font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">What I work with.</h2>
+                    <p class="mt-4 text-slate-600 dark:text-slate-400">Technologies I use regularly and can discuss confidently in an interview.</p>
                 </div>
 
-                <div class="reveal stagger-children grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5" id="stack-grid"></div>
+                <!-- Daily Drivers -->
+                <div class="reveal mb-10">
+                    <h3 class="text-lg font-display font-semibold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-accent-500"></span>
+                        Daily Drivers
+                    </h3>
+                    <div id="daily-drivers-grid" class="stagger-children"></div>
+                </div>
+
+                <!-- Familiar With -->
+                <div class="reveal">
+                    <h3 class="text-lg font-display font-semibold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                        Familiar With
+                    </h3>
+                    <div id="familiar-grid" class="stagger-children"></div>
+                </div>
             </div>
         </section>
 
@@ -296,7 +327,7 @@
                     <p class="section-label section-label-center">03 — Growth</p>
                     <h2 class="section-heading text-center font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Currently exploring.</h2>
                     <p class="mt-4 text-slate-600 dark:text-slate-400">Technologies I'm actively learning to broaden
-                        into full-stack and cloud-native systems.</p>
+                        into full-stack and cloud-native development.</p>
                 </div>
 
                 <div class="reveal stagger-children grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="learning-grid"></div>
@@ -310,11 +341,10 @@
                     <p class="section-label section-label-center">04 — Projects</p>
                     <h2 class="section-heading text-center font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Selected backend work.
                     </h2>
-                    <p class="mt-4 text-slate-600 dark:text-slate-400">A few projects that show how I approach API
-                        design, auth, and data modeling.</p>
+                    <p class="mt-4 text-slate-600 dark:text-slate-400">Projects that show how I approach API design, auth, data modeling, and real-time features. Each card includes the key engineering decisions I made and why.</p>
                 </div>
 
-                <div class="reveal stagger-children grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid"></div>
+                <div class="reveal stagger-children grid grid-cols-1 lg:grid-cols-2 gap-6" id="projects-grid"></div>
             </div>
         </section>
 
@@ -342,47 +372,15 @@
                         message.</p>
                     <span
                         class="status-badge inline-flex items-center gap-2 mt-6 text-sm font-medium px-3 py-1.5 rounded-full bg-accent-500/10 text-accent-600 dark:text-accent-400 border border-accent-500/20">
-                        <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse-dot"></span>
+                        <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse-dot" aria-hidden="true"></span>
                         Available for hire
                     </span>
                 </div>
 
                 <div class="grid md:grid-cols-5 gap-8">
-                    <!-- Contact links -->
-                    <div class="reveal md:col-span-2 flex flex-col gap-4">
-                        <a href="mailto:ahmedqabdulrahman123@gmail.com" class="contact-link">
-                            <span class="contact-icon-wrap"><svg class="w-5 h-5" fill="none" stroke="currentColor"
-                                    stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M3 8l9 6 9-6M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z" />
-                                </svg></span>
-                            <span class="min-w-0">
-                                <span class="block text-xs text-slate-500 dark:text-slate-400">Email</span>
-                                <span class="break-all text-sm sm:text-base">ahmedqabdulrahman123@gmail.com</span>
-                            </span>
-                        </a>
-                        <a href="https://github.com/ahmed12334567" target="_blank" rel="noopener" class="contact-link">
-                            <span class="contact-icon-wrap"><svg class="w-5 h-5" fill="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56C20.21 21.38 23.5 17.08 23.5 12 23.5 5.73 18.27.5 12 .5z" />
-                                </svg></span>
-                            <span class="min-w-0">
-                                <span class="block text-xs text-slate-500 dark:text-slate-400">GitHub</span>
-                                <span class="break-all text-sm sm:text-base">github.com/ahmedabdulrahman</span>
-                            </span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/ahmed-abdulrahman-aa04493a1/" target="_blank" rel="noopener" class="contact-link">
-                            <span class="contact-icon-wrap"><svg class="w-5 h-5" fill="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" />
-                                </svg></span>
-                            <span class="min-w-0">
-                                <span class="block text-xs text-slate-500 dark:text-slate-400">LinkedIn</span>
-                                <span class="break-all text-sm sm:text-base">linkedin.com/ahmedabdulrahman</span>
-                            </span>
-                        </a>
+                    <!-- Contact links — rendered from SITE_CONFIG via JS -->
+                    <div class="reveal md:col-span-2 flex flex-col gap-4" id="contact-links">
+                        <!-- Populated by renderContactLinks() -->
                     </div>
 
                     <!-- Contact form -->
@@ -391,24 +389,29 @@
                         <div class="grid sm:grid-cols-2 gap-5">
                             <div>
                                 <label for="name" class="form-label">Name</label>
-                                <input id="name" name="name" type="text" class="form-input" placeholder="Your name" />
+                                <input id="name" name="name" type="text" class="form-input" placeholder="Your name" required autocomplete="name" />
                                 <p class="form-error" data-error-for="name"></p>
                             </div>
                             <div>
                                 <label for="email" class="form-label">Email</label>
                                 <input id="email" name="email" type="email" class="form-input"
-                                    placeholder="you@example.com" />
+                                    placeholder="you@example.com" required autocomplete="email" />
                                 <p class="form-error" data-error-for="email"></p>
                             </div>
+                        </div>
+                        <!-- Honeypot — hidden from real users, traps bots -->
+                        <div class="absolute -left-[9999px]" aria-hidden="true">
+                            <label for="website">Website</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
                         </div>
                         <div class="mt-5">
                             <label for="message" class="form-label">Message</label>
                             <textarea id="message" name="message" rows="5" class="form-input resize-none"
-                                placeholder="Tell me about the role or project..."></textarea>
+                                placeholder="Tell me about the role or project..." required></textarea>
                             <p class="form-error" data-error-for="message"></p>
                         </div>
                         <button id="submit-btn" type="submit"
-                            class="mt-6 w-full px-6 py-3 rounded-full bg-accent-500 text-white font-semibold text-sm hover:bg-accent-600 transition-colors shadow-lg shadow-accent-500/20">
+                            class="mt-6 w-full px-6 py-3 rounded-full bg-accent-500 text-white font-semibold text-sm hover:bg-accent-600 transition-colors shadow-lg shadow-accent-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
                             Send Message
                         </button>
                         <p id="form-success"
@@ -419,6 +422,20 @@
                             class="hidden mt-4 text-sm text-center text-red-500 dark:text-red-400 font-medium">
                             Something went wrong. Please try again later.
                         </p>
+
+                        <!-- Email fallback with copy button -->
+                        <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                            <p class="text-xs text-slate-500 dark:text-slate-400 text-center">
+                                Or email me directly:
+                                <a href="mailto:ahmedqabdulrahman123@gmail.com" class="text-accent-600 dark:text-accent-400 hover:underline font-medium">ahmedqabdulrahman123@gmail.com</a>
+                                <button type="button" id="copy-email-btn"
+                                    class="inline-flex items-center gap-1 ml-2 px-2 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-accent-500/10 hover:text-accent-600 dark:hover:text-accent-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
+                                    aria-label="Copy email address to clipboard">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                    <span>Copy</span>
+                                </button>
+                            </p>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -431,7 +448,7 @@
     </button>
 
     <!-- =================== Footer =================== -->
-    <footer class="border-t border-slate-200 dark:border-slate-800">
+    <footer class="border-t border-slate-200 dark:border-slate-800" role="contentinfo">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="flex flex-col sm:flex-row items-center gap-4">
                 <a href="#hero" class="font-bold text-lg text-slate-900 dark:text-white">Ahmed<span
@@ -440,7 +457,7 @@
                     reserved.</p>
             </div>
 
-            <nav
+            <nav aria-label="Footer navigation"
                 class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
                 <a href="#about" class="hover:text-accent-500 transition-colors">About</a>
                 <a href="#stack" class="hover:text-accent-500 transition-colors">Stack</a>
@@ -448,25 +465,9 @@
                 <a href="#contact" class="hover:text-accent-500 transition-colors">Contact</a>
             </nav>
 
-            <div class="flex items-center gap-3">
-                <a href="https://github.com/ahmed12334567" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                        <path
-                            d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.56C20.21 21.38 23.5 17.08 23.5 12 23.5 5.73 18.27.5 12 .5z" />
-                    </svg>
-                </a>
-                <a href="https://www.linkedin.com/in/ahmed-abdulrahman-aa04493a1/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                        <path
-                            d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" />
-                    </svg>
-                </a>
-                <a href="mailto:ahmedqabdulrahman123@gmail.com" aria-label="Email" class="social-icon">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M3 8l9 6 9-6M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z" />
-                    </svg>
-                </a>
+            <!-- Social icons — rendered from SITE_CONFIG via JS -->
+            <div class="flex items-center gap-3" id="footer-socials">
+                <!-- Populated by renderFooterSocials() -->
             </div>
         </div>
     </footer>

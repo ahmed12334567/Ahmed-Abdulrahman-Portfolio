@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://ahmed-abdulrahman-portfolio-6ozg.vercel.app/sitemap.xml
+
